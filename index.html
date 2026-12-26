@@ -5,102 +5,107 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-
     <title>Learn Git</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
 </head>
+
 <body>
 
-    <h1>Welcome to Git Lesson.</h1>
+    <header>
+        <h1>Welcome to Git Lesson.</h1>
+        <p>We will learn how to use Git in the terminal.</p>
+    </header>
 
-    <p>We will learn how to use Git in the terminal.</p>
-
-    <div>
+    <main>
         <h2>How to Set Up Git</h2>
 
-        <h3>Step 1. Configure Your Identity</h3>
+        <!-- Step 1 -->
+        <section>
+            <h3>Step 1. Configure Your Identity</h3>
 
-        <p>Git needs to know who is creating commits.</p>
+            <p>Git needs to know who is creating commits.</p>
 
-        <div class="copy">
-            <code>
-                git config --global user.name "Your Name"<br>
-                git config --global user.email "your@email.com"
-            </code>
-            <button type="button" onclick="copyText(this)">Copy</button>
-        </div>
+            <div class="copy">
+                <pre><code>git config --global user.name "Your Name"
+git config --global user.email "your@email.com"</code></pre>
+                <button type="button">Copy</button>
+            </div>
 
-        <p>You can check your configuration:</p>
+            <p>You can check your configuration:</p>
 
-        <div class="copy">
-            <code>git config --global --list</code>
-            <button type="button" onclick="copyText(this)">Copy</button>
-        </div>
+            <div class="copy">
+                <pre><code>git config --global --list</code></pre>
+                <button type="button">Copy</button>
+            </div>
+        </section>
 
+        <!-- Step 2 -->
+        <section>
+            <h3>Step 2. Create Your Project</h3>
 
-        <h3>Step 2. Create Your Project</h3>
+            <p>Create a new folder for your project.</p>
 
-        <p>Create a new folder for your project.</p>
+            <div class="copy">
+                <pre><code>mkdir git-practice
+cd git-practice</code></pre>
+                <button type="button">Copy</button>
+            </div>
 
-        <div class="copy">
-            <code>
-                mkdir git-practice<br>
-                cd git-practice
-            </code>
-            <button type="button" onclick="copyText(this)">Copy</button>
-        </div>
+            <p>Create a README file.</p>
 
-        <p>Create a README file.</p>
+            <div class="copy">
+                <pre><code>echo "# My Git Practice" > README.md</code></pre>
+                <button type="button">Copy</button>
+            </div>
+        </section>
 
-        <div class="copy">
-            <code>echo "# My Git Practice" > README.md</code>
-            <button type="button" onclick="copyText(this)">Copy</button>
-        </div>
+        <!-- Step 3 -->
+        <section>
+            <h3>Step 3. Initialize Git</h3>
 
+            <p>Initialize Git inside your project.</p>
 
-        <h3>Step 3. Initialize Git</h3>
+            <div class="copy">
+                <pre><code>git init</code></pre>
+                <button type="button">Copy</button>
+            </div>
 
-        <p>Initialize Git inside your project.</p>
+            <p>This initializes a Git repository inside your project.</p>
 
-        <div class="copy">
-            <code>git init</code>
-            <button type="button" onclick="copyText(this)">Copy</button>
-        </div>
+            <p>You can check what Git sees:</p>
 
-        <p>This initializes a Git repository inside your project.</p>
+            <div class="copy">
+                <pre><code>git status</code></pre>
+                <button type="button">Copy</button>
+            </div>
+        </section>
 
-        <p>You can check what Git sees:</p>
+        <!-- Step 4 -->
+        <section>
+            <h3>Step 4. Save Your First Version</h3>
 
-        <div class="copy">
-            <code>git status</code>
-            <button type="button" onclick="copyText(this)">Copy</button>
-        </div>
+            <p>Stage your README file and create your first commit.</p>
 
+            <div class="copy">
+                <pre><code>git add README.md
+git commit -m "Initial commit"</code></pre>
+                <button type="button">Copy</button>
+            </div>
 
-        <h3>Step 4. Save Your First Version</h3>
+            <p>
+                You've now created your first Git commit.
+                Check your project history:
+            </p>
 
-        <p>Stage your README file and create your first commit.</p>
+            <div class="copy">
+                <pre><code>git log --oneline</code></pre>
+                <button type="button">Copy</button>
+            </div>
+        </section>
 
-        <div class="copy">
-            <code>
-                git add README.md<br>
-                git commit -m "Initial commit"
-            </code>
-            <button type="button" onclick="copyText(this)">Copy</button>
-        </div>
+    </main>
 
-        <p>
-            You've now created your first Git commit.
-            Check your project history:
-        </p>
-
-        <div class="copy">
-            <code>git log --oneline</code>
-            <button type="button" onclick="copyText(this)">Copy</button>
-        </div>
-
-    </div>
-    <script src="app.js" defer></script>
 </body>
 </html>
