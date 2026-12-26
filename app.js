@@ -1,22 +1,30 @@
 
-let timer;
+let copyTimer;
 
-function copyText(button) {
-    const text = button.previousElementSibling.innerText;
+document.addEventListener("click", async (event) => {
+    const button = event.target.closest(".copy button");
 
-    navigator.clipboard.writeText(text).then(() => {
-        // Reset the previous button
+    if (!button) return;
+
+    const code = button.closest(".copy").querySelector("code");
+
+    try {
+        await navigator.clipboard.writeText(code.textContent);
+
+        // Reset all copy buttons
         document.querySelectorAll(".copy button").forEach(btn => {
-            btn.innerText = "Copy";
+            btn.textContent = "Copy";
         });
 
-        // Show copied status
-        button.innerText = "Copied!";
+        button.textContent = "Copied!";
 
-        // Reset after 5 seconds
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-            button.innerText = "Copy";
+        clearTimeout(copyTimer);
+
+        copyTimer = setTimeout(() => {
+            button.textContent = "Copy";
         }, 5000);
-    });
-}
+
+    } catch (error) {
+        button.textContent = "Copy failed";
+    }
+});
