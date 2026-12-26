@@ -1,0 +1,10 @@
+.copy {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+button {
+    cursor: pointer;
+    padding: 5px 12px;
+}
